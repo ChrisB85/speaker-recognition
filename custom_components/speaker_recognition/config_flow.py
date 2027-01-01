@@ -16,6 +16,7 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import selector
 
+from . import configured_backend_url
 from .const import (
     CONF_BACKEND_URL,
     CONF_CONVERSATION_ENTITY,
@@ -269,7 +270,7 @@ class SpeakerRecognitionOptionsFlow(OptionsFlow):
                 },
             )
 
-        current_url = self.config_entry.data.get(CONF_BACKEND_URL, DEFAULT_BACKEND_URL)
+        current_url = configured_backend_url(self.config_entry)
         current_voice_samples = self.config_entry.options.get(CONF_VOICE_SAMPLES, [])
 
         voice_samples_selector = await _build_voice_samples_schema(

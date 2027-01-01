@@ -41,11 +41,18 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return await async_setup_conversation_entry(hass, entry)
 
 
+def configured_backend_url(entry: ConfigEntry) -> str:
+    """Backend address: the options form saves to options, the first setup to data."""
+    return entry.options.get(
+        CONF_BACKEND_URL, entry.data.get(CONF_BACKEND_URL, DEFAULT_BACKEND_URL)
+    )
+
+
 async def async_setup_main_entry(
     hass: HomeAssistant, entry: SpeakerRecognitionConfigEntry
 ) -> bool:
     """Set up main config entry."""
-    backend_url = entry.data.get(CONF_BACKEND_URL, DEFAULT_BACKEND_URL)
+    backend_url = configured_backend_url(entry)
     voice_samples = entry.options.get(CONF_VOICE_SAMPLES, [])
 
     recognition = SpeakerRecognition(hass, voice_samples, backend_url)
